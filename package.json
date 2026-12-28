@@ -1,7 +1,7 @@
 {
   "name": "liquplayer",
   "version": "1.0.0",
-  "description": "Powerful, modern open-source liquid glass video player with authentic optical refraction, chromatic rim dispersion, universal streaming engine (HLS, DASH, YouTube, Vimeo, Direct MP4/WebM), floating miniplayer, and low-RAM hardware optimization for web, desktop, and mobile.",
+  "description": "Browser video player with a liquid-glass style interface. Supports direct MP4/WebM, HLS, MPEG-DASH, YouTube, and Vimeo sources, with a floating miniplayer mode.",
   "main": "LiQuPlayer.js",
   "module": "src/LiQuPlayer.js",
   "types": "LiQuPlayer.d.ts",
@@ -17,11 +17,18 @@
     ".": {
       "types": "./LiQuPlayer.d.ts",
       "import": "./src/LiQuPlayer.js",
-      "require": "./LiQuPlayer.js"
+      "require": "./LiQuPlayer.js",
+      "default": "./LiQuPlayer.js"
     },
     "./dist/LiQuPlayer.css": "./dist/LiQuPlayer.css",
-    "./LiQuPlayer.css": "./LiQuPlayer.css"
+    "./LiQuPlayer.css": "./LiQuPlayer.css",
+    "./package.json": "./package.json"
   },
+  "sideEffects": [
+    "./LiQuPlayer.css",
+    "./dist/LiQuPlayer.css",
+    "./src/LiQuPlayer.css"
+  ],
   "scripts": {
     "build": "node scripts/bundle.js",
     "start": "npx serve .",
@@ -29,7 +36,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/ImAhmedZarir/LiQuPlayer.js.git"
+    "url": "git+https://github.com/ImAhmedZarir/LiQuPlayer.js.git"
   },
   "keywords": [
     "video-player",
@@ -37,7 +44,6 @@
     "liquid-glass",
     "liquid-glass-ui",
     "html5-video",
-    "videojs-alternative",
     "hls",
     "hlsjs",
     "mpeg-dash",
@@ -47,7 +53,6 @@
     "optical-refraction",
     "chromatic-aberration",
     "glassmorphism",
-    "apple-glass",
     "media-player",
     "pip",
     "miniplayer",
