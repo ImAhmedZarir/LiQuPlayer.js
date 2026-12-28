@@ -13,6 +13,30 @@
 
 ---
 
+## Demo
+
+There are two demo pages in this repository:
+
+- [`demo/index.html`](demo/index.html) — a minimal player with buttons for
+  direct MP4, the built-in test pattern, HLS, and YouTube sources.
+- [`index.html`](index.html) — a larger showcase page with presets and
+  subtitle examples.
+
+Serve the repository root with any static file server, then open the demo
+in a browser:
+
+```bash
+npm start
+# or: npx serve .
+```
+
+Then visit `http://localhost:3000/demo/` for the minimal demo or
+`http://localhost:3000/` for the showcase page. Opening the HTML files
+directly from disk also works for local sources, but a static server is
+closer to how the player is used in production.
+
+---
+
 ## Showcase & UI Previews
 
 <div align="center">
