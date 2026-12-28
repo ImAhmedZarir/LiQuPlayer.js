@@ -1,15 +1,14 @@
 # LiQu Player (LiQuPlayer.js)
 
-> **The Powerhouse Open-Source Video Player Inspired by Apple-Style Liquid Glass UI.**
+> **An open-source browser video player with a liquid-glass style interface.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![npm](https://img.shields.io/npm/v/liquplayer.svg?color=cb3837)](https://www.npmjs.com/package/liquplayer)
 [![Version](https://img.shields.io/badge/Version-1.0.0-emerald.svg)](package.json)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ImAhmedZarir/LiQuPlayer.js/pulls)
 [![Liquid Glass](https://img.shields.io/badge/UI-Liquid%20Glass%20Optics-cyan.svg)](#features)
-[![RAM](https://img.shields.io/badge/RAM-Ultra%20Low%20(<15MB)-purple.svg)](#low-ram--hardware-optimization)
 
-**LiQu Player** is a next-generation open-source media player featuring authentic optical rim refraction, spherical fluid orbs, dynamic pointer-tracked glare hotspots, and spring-damper jelly physics. Built with a universal streaming engine, it seamlessly plays **Direct Video (MP4/WebM/OGG)**, **HLS (.m3u8)**, **MPEG-DASH (.mpd)**, **YouTube**, and **Vimeo** behind an identical, ultra-premium liquid glass interface.
+**LiQu Player** is a browser video player with a glass-style interface: SVG displacement filters for edge refraction, a spherical center play button, pointer-tracked highlights, and spring-based control animations. It plays direct video files (MP4/WebM/OGG), HLS (`.m3u8`), MPEG-DASH (`.mpd`), YouTube, and Vimeo sources behind the same control interface.
 
 ---
 
@@ -57,38 +56,39 @@ closer to how the player is used in production.
 
 ## Features
 
-- **True Optical Rim Refraction**: Uses custom SVG displacement maps and channel differences to genuinely bend and refract the video playing underneath.
-- **Spherical Droplet Lens**: Center play button acts as a real fluid marble, magnifying and distorting the underlying image with chromatic aberration.
-- **Universal Format Engine**:
+- **Optical rim refraction**: SVG displacement maps bend the video visible under the control surfaces, with separate channel offsets for a chromatic fringe.
+- **Spherical droplet lens**: The center play button magnifies and distorts the image underneath it, with a chromatic edge effect.
+- **Supported sources**:
   - Direct HTML5 video (`.mp4`, `.webm`, `.ogv`, `.mov`)
-  - HLS Adaptive Bitrate Streaming (`.m3u8`) with auto-loaded lightweight Hls.js
-  - MPEG-DASH Streaming (`.mpd`) with auto-loaded Dash.js
-  - YouTube URL integration (`youtube.com/watch`, `youtu.be`, embed) synced transparently under liquid glass controls
+  - HLS Adaptive Bitrate Streaming (`.m3u8`) with Hls.js loaded on demand
+  - MPEG-DASH Streaming (`.mpd`) with Dash.js loaded on demand
+  - YouTube URL integration (`youtube.com/watch`, `youtu.be`, embed) shown under the same controls
   - Vimeo URL integration
   - Offline Procedural SMPTE Color Bar Generator (`test:colorbar`)
-- **Ultra-Low RAM & Old Device Optimization**:
-  - **Ultra Fluid Mode**: Real SVG refraction filter + chromatic fringe + cursor specular tracking.
-  - **Balanced Mode (60 FPS)**: Hardware-accelerated CSS frosted glass (`blur(16px) saturate(1.8)`), solid 60 FPS on mobile.
-  - **Lite Mode**: Hardware-optimized lightweight glass (`blur(8px)` + dark tint) designed for low-end Android devices and older smart TVs.
-  - Total JS heap memory consumption is under **15 MB**.
+- **Rendering modes** (`glassMode`):
+  - **Ultra**: SVG refraction filter, chromatic fringe, and cursor specular tracking. The most expensive mode.
+  - **Balanced**: CSS frosted glass (`blur(16px) saturate(1.8)`) without the SVG filter.
+  - **Lite**: Reduced blur (`blur(8px)`) plus a dark tint, for low-end devices.
+  - Actual memory use and frame rate depend on the device, browser, and
+    video source; no figures are claimed here because they have not been
+    benchmarked.
 - **Touch & Gesture Engine**:
   - Double-tap left/right to seek -10s / +10s with ripple wave feedback.
   - Vertical swipe on left side: Brightness HUD adjust.
   - Vertical swipe on right side: Volume HUD adjust.
   - Droplet surface ripple on click/tap.
-- **System MediaSession Integration**:
-  - Full synchronization with iOS/Android lock screens, Windows Volume HUD, and macOS Now Playing menu.
-- **Custom Frosted Liquid Glass Context Menu**:
-  - Right-click anywhere on the player to open an authentic liquid glass context menu with player version, engine diagnostics, copy URL, PiP toggle, and cinema glow.
-  - Native browser context menu disabled; underlying YouTube/Vimeo embed pointer clicks intercepted 100%.
-- **First-Class TypeScript Support**: Full type definitions (`LiQuPlayer.d.ts`) included directly in the npm package out-of-the-box.
-- **Dynamic Cinema Ambient Glow**:
+- **MediaSession integration**:
+  - Publishes metadata and playback state through the Media Session API where the browser supports it, so OS media controls can reflect the current video.
+- **Custom context menu**:
+  - Right-clicking the player opens a custom menu with the player version, playback diagnostics, copy URL, PiP toggle, and ambient glow toggle.
+  - The native context menu is suppressed over the player, including over YouTube/Vimeo embeds.
+- **TypeScript definitions**: `LiQuPlayer.d.ts` is included in the package and referenced from the `types` field.
+- **Ambient glow**:
   - Real-time video canvas sampling projects a reactive ambient light field around the player.
-- **Cross-Platform Ready**:
-  - Web browsers (Chrome, Edge, Safari, Firefox, Opera, Brave).
-  - Desktop applications (Electron, Tauri, NW.js).
-  - Mobile hybrid apps (Capacitor, Cordova, React Native WebView, Flutter WebView).
-  - PWA / Mobile Web.
+- **Runs in the browser**: Plain HTML pages and bundler-based projects
+  (Vite, webpack, and similar). It should also work inside WebView-based
+  shells such as Electron or Capacitor, but those environments are not
+  tested by this project.
 
 ---
 
@@ -253,8 +253,8 @@ player.destroy();
 
 1. **Displacement Mapping**: A canvas buffer renders an $(x, y)$ displacement map where Red encodes horizontal refraction and Blue encodes vertical refraction. An inset rounded rect or sphere filled with neutral 50% gray restricts bending precisely to the outer perimeter rim.
 2. **Chromatic Aberration**: The displacement map is evaluated across three channels at staggered optical strengths, recombined through SVG `feColorMatrix` and `feBlend mode="screen"`.
-3. **Hardware Acceleration**: The filter evaluates exclusively on the GPU via `backdrop-filter: url(#id)`. Map generation is debounced and cached, maintaining a microscopic memory footprint.
-4. **Fallback Matrix**: Safari and Firefox gracefully receive an Apple-tuned frosted blur fallback (`blur(16px) saturate(1.8)`), guaranteeing full visual consistency across all browsers.
+3. **Filter rendering**: The effect uses `backdrop-filter: url(#id)`; how much of that work the browser puts on the GPU varies by browser and device. Displacement maps are generated once, debounced, and cached.
+4. **Fallback**: Where SVG backdrop filters are not supported (for example Safari and Firefox), the player falls back to a frosted blur (`blur(16px) saturate(1.8)`). The result is close to, but not identical to, the refraction effect.
 
 ---
 
